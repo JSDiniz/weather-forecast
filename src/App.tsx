@@ -1,7 +1,9 @@
+import Routes from "./routes";
+
 function App() {
   return (
     <>
-      <h1>Weather forecast</h1>
+      <Routes />
     </>
   );
 }
