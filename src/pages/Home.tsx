@@ -1,6 +1,7 @@
 import Card from "../components/Card";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import { weatherMockData } from "../mocks/weatherMock";
 
 function Home() {
   return (
@@ -18,10 +19,9 @@ function Home() {
         </section>
 
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card />
-          <Card />
-          <Card />
-          <Card />
+          {weatherMockData.map((weather) => (
+            <Card data={weather} />
+          ))}
         </section>
       </main>
 
