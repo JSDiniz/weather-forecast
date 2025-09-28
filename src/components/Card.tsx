@@ -1,5 +1,5 @@
 import { Cloud, Eye, Thermometer } from "lucide-react";
-import { formatDate } from "../lib/formatDate";
+import { formatDate } from "../lib/dateUtils";
 import type { Capital } from "../types/weather";
 import { getIUVCategory } from "../lib/getIUVCategory";
 import { getTimeIcon } from "../lib/getTimeIcon";

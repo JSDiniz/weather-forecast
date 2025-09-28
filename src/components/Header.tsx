@@ -1,4 +1,5 @@
 import { Cloud, RefreshCw, MapPin } from "lucide-react";
+import { formatTime } from "../lib/dateUtils";
 
 const Header = () => {
   return (
@@ -19,7 +20,7 @@ const Header = () => {
           <div className="flex items-center gap-4">
             <div className="text-right text-sm text-blue-100">
               <p>Última atualização:</p>
-              <p>21:01</p>
+              <p>{formatTime(new Date())}</p>
             </div>
 
             <button

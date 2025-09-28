@@ -10,3 +10,11 @@ export const formatDate = (dateStr: string) => {
     return dateStr;
   }
 };
+
+export const formatTime = (date: Date | null) => {
+  if (!date) return "Nunca";
+  return date.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+};
