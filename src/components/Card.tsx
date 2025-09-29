@@ -10,16 +10,10 @@ interface CardProps {
 }
 
 const Card = ({ data }: CardProps) => {
-  // console.log("dat", data);
-  console.log(
-    "data.forecast.ondas?.manha.altura ",
-    data.forecast.ondas?.manha.altura
-  );
-
   return (
     <div
       onClick={() => {}}
-      className="bg-white/10 backdrop-blur-sm rounded-2xl shadow-lg p-6 w-full max-w-sm mx-auto hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 cursor-pointer"
+      className="bg-white/10 backdrop-blur-sm rounded-2xl shadow-lg p-6 w-full max-w-sm mx-auto hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100"
     >
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-xl font-bold text-white">{data.nome}</h3>
