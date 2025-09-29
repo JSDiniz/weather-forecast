@@ -1,5 +1,9 @@
 import { create } from "zustand";
-import { getCityByName, getForecastByCityId } from "../services/api";
+import {
+  getCityByName,
+  getForecastByCityId,
+  getWaveConditions,
+} from "../services/api";
 import type { Capital } from "../types/weather";
 
 interface CapitalsState {
@@ -26,12 +30,16 @@ export const useCapitalsStore = create<CapitalsState>((set) => ({
       const requests = cityNames.map(async (cityName) => {
         const cityData = await getCityByName(cityName);
         const forecast = await getForecastByCityId(cityData.id);
+        const waves = await getWaveConditions(Number(cityData.id), 1);
 
         return {
           id: cityData.id,
           nome: cityData.nome,
           uf: cityData.uf,
-          forecast,
+          forecast: {
+            ...forecast,
+            ondas: waves?.cidade || null,
+          },
         } as Capital;
       });
 
@@ -53,12 +61,16 @@ export const useCapitalsStore = create<CapitalsState>((set) => ({
       const requests = cityNames.map(async (cityName) => {
         const cityData = await getCityByName(cityName);
         const forecast = await getForecastByCityId(cityData.id);
+        const waves = await getWaveConditions(Number(cityData.id), 1);
 
         return {
           id: cityData.id,
           nome: cityData.nome,
           uf: cityData.uf,
-          forecast,
+          forecast: {
+            ...forecast,
+            ondas: waves?.cidade || null,
+          },
         } as Capital;
       });
 

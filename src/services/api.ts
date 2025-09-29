@@ -26,3 +26,11 @@ export async function getForecastByCityId(cityId: string) {
 
   return parsed.cidade;
 }
+
+export async function getWaveConditions(cityId: number, day: number = 0) {
+  const response = await axios.get(
+    `/api-inpe/XML/cidade/${cityId}/dia/${day}/ondas.xml`
+  );
+  const parsed = parser.parse(response.data);
+  return parsed;
+}

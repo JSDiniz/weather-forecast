@@ -1,11 +1,12 @@
 # Weather Forecast
 
-Aplicação web para previsão do tempo nas principais capitais do Brasil, exibindo informações detalhadas como temperatura, condição climática, índice UV e destaques do dia. Desenvolvida com React, TypeScript, Zustand, TailwindCSS e Vite.
+Aplicação web para previsão do tempo nas principais capitais do Brasil, exibindo informações detalhadas como temperatura, condição climática, índice UV, destaques do dia e condições marítimas (ondas). Desenvolvida com React, TypeScript, Zustand, TailwindCSS e Vite.
 
 ## Funcionalidades
 
 - Visualização da previsão do tempo para várias capitais brasileiras
 - Destaques do dia (temperatura, UV, condições)
+- **Previsão de ondas:** altura e direção das ondas para o período da manhã
 - Interface responsiva e moderna
 - Atualização automática dos dados
 
@@ -61,4 +62,4 @@ src/
 
 ---
 
-Projeto para fins de estudo e demonstração. Dados meteorológicos fornecidos pelo INPE (proxy configurado em `vite.config.ts`).
+Projeto para fins de estudo e demonstração. Dados meteorológicos e marítimos fornecidos pelo INPE (proxy configurado em `vite.config.ts`).

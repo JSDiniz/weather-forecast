@@ -1,4 +1,4 @@
-import { Cloud, Eye, Thermometer } from "lucide-react";
+import { Cloud, Eye, Thermometer, Waves } from "lucide-react";
 import { formatDate } from "../lib/dateUtils";
 import type { Capital } from "../types/weather";
 import { getIUVCategory } from "../lib/getIUVCategory";
@@ -10,6 +10,12 @@ interface CardProps {
 }
 
 const Card = ({ data }: CardProps) => {
+  // console.log("dat", data);
+  console.log(
+    "data.forecast.ondas?.manha.altura ",
+    data.forecast.ondas?.manha.altura
+  );
+
   return (
     <div
       onClick={() => {}}
@@ -47,17 +53,40 @@ const Card = ({ data }: CardProps) => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Eye className="w-4 h-4 text-purple-500" />
-          <span className="text-xs text-gray-100">
-            UV:{" "}
-            <span className="font-semibold">
-              {data.forecast.previsao[0].iuv}
+        <div className="grid grid-cols-2 gap-6">
+          <div className="flex items-center gap-2">
+            <Eye className="w-4 h-4 text-purple-500" />
+            <span className="text-xs text-gray-100">
+              UV:{" "}
+              <span className="font-semibold">
+                {data.forecast.previsao[0].iuv}
+              </span>
+              <span className="ml-1 font-semibold">
+                {getIUVCategory(data.forecast.previsao[0].iuv)}
+              </span>
             </span>
-            <span className="ml-1 font-semibold">
-              {getIUVCategory(data.forecast.previsao[0].iuv)}
-            </span>
-          </span>
+          </div>
+
+          {data.forecast.ondas?.manha.altura &&
+            data.forecast.ondas?.manha.altura !== "undefined" && (
+              <div className="flex items-center gap-2">
+                <Waves className="w-4 h-4 text-blue-500" />
+                <span className="text-xs text-gray-300">
+                  (
+                  <>
+                    Ondas:{" "}
+                    <span className="font-semibold">
+                      {data.forecast.ondas.manha.altura}m
+                    </span>
+                    {data.forecast.ondas.manha.direcao && (
+                      <span className="ml-1 text-gray-400">
+                        ({data.forecast.ondas.manha.direcao})
+                      </span>
+                    )}
+                  </>
+                </span>
+              </div>
+            )}
         </div>
       </div>
     </div>

@@ -1,19 +1,34 @@
 export interface ForecastDay {
-  dia: string; // data no formato "YYYY-MM-DD"
-  tempo: string; // código do tempo, ex: "pn"
-  maxima: number; // temperatura máxima
-  minima: number; // temperatura mínima
-  iuv: number; // índice UV
+  dia: string;
+  tempo: string;
+  maxima: number;
+  minima: number;
+  iuv: number;
+}
+
+export interface WavePeriod {
+  dia: string;
+  agitacao: string;
+  altura: number | string;
+  direcao: string;
+  vento: number | string;
+  vento_dir: string;
+}
+
+export interface WaveConditions {
+  manha: WavePeriod;
+  tarde: WavePeriod;
+  noite: WavePeriod;
 }
 
 export interface Forecast {
-  atualizacao: string; // data da última atualização
-  nome: string; // nome da cidade
-  uf: string; // estado
-  previsao: ForecastDay[]; // array com os dias de previsão
+  atualizacao: string;
+  nome: string;
+  uf: string;
+  previsao: ForecastDay[];
+  ondas?: WaveConditions;
 }
 
-// Define a interface de uma capital (já com previsão)
 export interface Capital {
   id: string;
   nome: string;
