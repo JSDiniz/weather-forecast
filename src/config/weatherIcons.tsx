@@ -3,24 +3,24 @@ import React from "react";
 
 export interface WeatherIconConfig {
   keywords: string[];
-  icon: React.ReactNode;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 }
 
 export const weatherIcons: WeatherIconConfig[] = [
   {
     keywords: ["sol", "limpo"],
-    icon: <Sun className="w-8 h-8 text-yellow-500" />,
+    icon: Sun,
   },
   {
     keywords: ["chuva", "chuv", "chov"],
-    icon: <CloudRain className="w-8 h-8 text-blue-500" />,
+    icon: CloudRain,
   },
   {
     keywords: ["neve"],
-    icon: <CloudSnow className="w-8 h-8 text-white" />,
+    icon: CloudSnow,
   },
   {
     keywords: ["trovoada", "raio"],
-    icon: <CloudLightning className="w-8 h-8 text-purple-500" />,
+    icon: CloudLightning,
   },
 ];

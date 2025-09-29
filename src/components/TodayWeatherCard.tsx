@@ -3,6 +3,7 @@ import { useCapitalsStore } from "../store/weatherStore";
 import { getTimeIcon } from "../lib/getTimeIcon";
 import { getGeneralCondition } from "../lib/getGeneralCondition";
 import { getAverageIuv } from "../lib/getAverageIuv";
+import { formatTime } from "../lib/dateUtils";
 
 const TodayWeatherCard = () => {
   const { fetchRefreshCapitals, capitals, isRefreshing } = useCapitalsStore();
@@ -48,12 +49,15 @@ const TodayWeatherCard = () => {
               year: "numeric",
             })}
           </p>
+          <p className="text-gray-300 text-lg">{formatTime(new Date())}</p>
         </div>
 
         <div className="text-center">
-          {getTimeIcon(getGeneralCondition(capitals)) ?? (
-            <Cloud className="w-24 h-24 text-gray-500" />
-          )}
+          {getTimeIcon(
+            getGeneralCondition(capitals),
+            "w-24 h-24 text-red-500"
+          ) ?? <Cloud className="w-24 h-24 text-gray-500" />}
+
           <div className="mt-4">
             <div className="text-6xl font-light mb-2">
               {getAverageIuv(capitals)} °C

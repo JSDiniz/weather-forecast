@@ -26,7 +26,7 @@ function Home() {
             <section className="lg:col-span-2 space-y-6">
               <TodayWeatherCard />
 
-              <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {capitals.map((weather) => (
                   <Card data={weather} key={weather.id} />
                 ))}

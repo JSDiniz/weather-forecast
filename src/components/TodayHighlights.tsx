@@ -22,7 +22,7 @@ const TodayHighlights = () => {
         <div className="bg-white/10 rounded-xl p-4 text-center">
           <p className="text-sm text-gray-300 mb-2">Condição Geral</p>
 
-          <div className="">
+          <div className="flex justify-center">
             {getTimeIcon(getGeneralCondition(capitals)) ?? (
               <Cloud className="w-8 h-8 text-gray-500" />
             )}
